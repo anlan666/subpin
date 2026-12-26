@@ -40,3 +40,16 @@ node --test
 - WebVTT inline timestamps follow the transformation. Invalid inline positions stop export. Segmented HLS timestamp maps are unsupported. Preview is plain text and does not reproduce advanced cue layout.
 - Negative starts clamp to zero. Collapsed cues receive 1 ms and a warning. Existing overlaps and out-of-order cues are reported. Adjust pins and review them against the video. No automatic scene detection or speech recognition.
 - Browser subtitle input is capped at 16 MiB. A pin file carries times only. Share a short invented cue to reproduce a bug.
+
+<!-- portable -->
+
+## Carry a single HTML file
+
+Open the demo in [English](https://anlan666.github.io/subpin/?lang=en) or [简体中文](https://anlan666.github.io/subpin/?lang=zh). Switch languages from the header. With Node.js 20+ you can also turn a reviewed checkout into one self-contained file. Keep it on a USB drive or use it on a machine without internet access.
+
+```sh
+node scripts/standalone.js > subpin.html
+node --test
+```
+
+Open `subpin.html` in a modern desktop browser. Each script, the stylesheet, the icon and the MIT license are included. The builder reads the checked-in files only. It has no access to a browser session. Documentation links still need a network connection.

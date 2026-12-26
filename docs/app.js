@@ -7,7 +7,7 @@ const esc = (value) =>
   )
 function notice(message = '', bad = false) {
   const banner = $('#notice')
-  banner.textContent = message
+  banner.textContent = say(message)
   banner.classList.toggle('bad', bad)
 }
 function save(name, data, mime = 'application/json') {
@@ -79,7 +79,7 @@ function renderPins() {
   $('#points').innerHTML = points
     .map(
       ([a, b], i) =>
-        `<div class="pinRow"><input spellcheck="false" data-i="${i}" data-k="0" aria-label="Source ${i + 1}" value="${esc(a)}"><input spellcheck="false" data-i="${i}" data-k="1" aria-label="Target ${i + 1}" value="${esc(b)}"><button aria-label="Delete point ${i + 1}" data-remove="${i}">×</button></div>`,
+        `<div class="pinRow"><input spellcheck="false" data-i="${i}" data-k="0" aria-label="${say('Source', '字幕时间')} ${i + 1}" value="${esc(a)}"><input spellcheck="false" data-i="${i}" data-k="1" aria-label="${say('Target', '视频时间')} ${i + 1}" value="${esc(b)}"><button aria-label="${say('Delete point', '删除锚点')} ${i + 1}" data-remove="${i}">×</button></div>`,
     )
     .join('')
   update()
@@ -93,8 +93,10 @@ function update() {
     const list = pins()
     result = retime(source, list)
     $('#chart').innerHTML = Subpin.chart(list)
-    $('#stats').textContent =
-      `${source.cues.length} cues · ${result.clipped} clipped · ${result.stretched} collapsed · ${result.overlaps} overlaps / out of order`
+    $('#stats').textContent = say(
+      `${source.cues.length} cues · ${result.clipped} clipped · ${result.stretched} collapsed · ${result.overlaps} overlaps / out of order`,
+      `${source.cues.length} 条字幕 · 截断 ${result.clipped} 条 · 压缩至零 ${result.stretched} 条 · 重叠或乱序 ${result.overlaps} 条`,
+    )
     notice(
       result.clipped || result.stretched
         ? 'Check the first cues. The correction reaches before zero or collapses a cue.'
@@ -104,7 +106,7 @@ function update() {
   } catch (e) {
     notice(e.message, true)
     $('#chart').replaceChildren()
-    $('#stats').textContent = 'Fix sync points to preview.'
+    $('#stats').textContent = say('Fix sync points to preview.')
   }
   $('#savePins').disabled = $('#export').disabled = !result
   rows()
@@ -128,9 +130,9 @@ function rows() {
       .slice(0, limit)
       .map((c) => {
         const r = result.rows[c.id - 1]
-        return `<tr><td>${esc(c.text)}</td><td>${short(c.start)}</td><td>${mediaUrl ? ' <button data-seek="' + r.start + '">' + short(r.start) + '</button>' : short(r.start)}</td><td>${r.shift >= 0 ? '+' : ''}${r.shift}ms</td><td><button data-pin="${c.id - 1}" aria-label="Pin cue ${c.id}">${mediaUrl ? 'Here' : '+'}</button></td></tr>`
+        return `<tr><td>${esc(c.text)}</td><td>${short(c.start)}</td><td>${mediaUrl ? ' <button data-seek="' + r.start + '">' + short(r.start) + '</button>' : short(r.start)}</td><td>${r.shift >= 0 ? '+' : ''}${r.shift}ms</td><td><button data-pin="${c.id - 1}" aria-label="${say('Pin cue', '锚定字幕')} ${c.id}">${mediaUrl ? say('Here') : '+'}</button></td></tr>`
       })
-      .join('') || '<tr><td colspan="5">No matching cues</td></tr>'
+      .join('') || `<tr><td colspan="5">${say('No matching cues')}</td></tr>`
 }
 function addPoint(x, y) {
   const i = points.findIndex((p) => {
@@ -264,6 +266,8 @@ $('#search').oninput = $('#shifted').onchange = () => {
 $('#clear').onclick = () => resetPoints([[0, 0]])
 $('#demo').onclick = () => {
   closeVideo()
-  use(Subpin.example, 'Ferry · example.vtt', Subpin.demoPins)
+  use(Subpin.example, say('Ferry · example.vtt'), Subpin.demoPins)
 }
 $('#demo').click()
+
+LocaleUI.onChange(renderPins)

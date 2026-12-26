@@ -1,6 +1,8 @@
 # Subpin · 多锚点字幕校时
 
-[在线调整](https://anlan666.github.io/subpin/) · [English](README.md) · [原字幕](examples/ferry.vtt) · [新字幕](examples/retimed.vtt)
+[在线调整](https://anlan666.github.io/subpin/?lang=zh) · [English](README.md) · [原字幕](examples/ferry.vtt) · [新字幕](examples/retimed.vtt)
+
+页面右上角可切换中英文。文中的英文按钮名对应英文界面。
 
 一段视频开头字幕早了 350 毫秒，中段早了 1.6 秒，末尾只早 450 毫秒。用三个同步点就能分段修正。示例中第 8 秒的台词会移到第 8.933 秒。
 
@@ -19,3 +21,14 @@ node --test
 ```
 
 支持 UTF-8 SRT 和独立 WebVTT，保留原文、标识和时间行设置，处理行内时间标签。网页字幕文件上限 16 MiB。不支持 HLS 的分段时间映射。小于零的开始时间会裁到零，压缩至无长度的字幕会保留 1 毫秒并提示。请复查这些字幕、原片重叠与乱序条目。
+
+<!-- portable -->
+
+## 打包为单个网页
+
+在仓库根目录用 Node.js 20 或更新版本运行下面的命令。生成的 `subpin.html` 自带脚本、样式、图标和 MIT 许可证。可以复制到另一台机器离线使用，外部文档链接仍需要联网。
+
+```sh
+node scripts/standalone.js > subpin.html
+node --test
+```
