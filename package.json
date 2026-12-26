@@ -1,0 +1,26 @@
+{
+  "name": "@anlan666/subpin",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Fix subtitle drift with multiple sync points. Retime SRT and WebVTT against a local video, preview each shift and export the result.",
+  "license": "MIT",
+  "main": "docs/core.js",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "repository": "github:anlan666/subpin",
+  "keywords": [
+    "subtitles",
+    "srt",
+    "webvtt",
+    "subtitle-editor",
+    "synchronization",
+    "video-editing"
+  ],
+  "bin": {
+    "subpin": "cli.js"
+  }
+}

@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; img-src 'self' blob: data:; media-src blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <title>Subpin · Pin the dialogue</title>
+    <meta
+      name="description"
+      content="Fix subtitle drift with multiple sync points. Retime SRT and WebVTT against a local video, preview each shift and export the result."
+    />
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="row">
+        <svg viewBox="0 0 32 32" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+          <rect width="32" height="32" rx="7" fill="#a34024" />
+          <path d="M7 7h3v18H7zM22 7h3v18h-3zM12 10h8v4h-8zM12 18h8v4h-8z" fill="#fff" /></svg
+        ><strong>Subpin</strong>
+      </div>
+      <nav class="row">
+        <span class="muted">Local processing · No uploads</span>
+        <a
+          class="btn"
+          href="https://github.com/anlan666/subpin/blob/main/README.zh-CN.md"
+          target="_blank"
+          rel="noopener"
+          >中文指南</a
+        >
+        <a class="btn" href="https://github.com/anlan666/subpin" target="_blank" rel="noopener"
+          >GitHub ↗</a
+        >
+      </nav>
+    </header>
+    <main>
+      <noscript>Enable JavaScript to process files in this tab.</noscript>
+      <div class="bar intro">
+        <div>
+          <h1>Keep subtitles in sync.</h1>
+          <p>
+            Pin dialogue to the right moments. Stretch each section independently and review every
+            shift before saving.
+          </p>
+        </div>
+        <div class="row">
+          <button id="demo">Example</button><button id="media">Local video</button
+          ><button class="primary" id="open">Open subtitles</button>
+        </div>
+      </div>
+      <p id="notice" role="status" aria-live="polite"></p>
+      <div class="grid workspace">
+        <aside class="panel stack">
+          <div class="bar">
+            <h2>Sync points</h2>
+            <button id="add">+ Point</button>
+          </div>
+          <div class="pinRow muted">
+            <span>Subtitle time</span><span>Video time</span><span></span>
+          </div>
+          <div id="points"></div>
+          <div class="row">
+            <button id="loadPins">Load pins</button><button id="savePins">Save pins</button
+            ><button id="clear">Reset</button>
+          </div>
+          <div id="chart"></div>
+          <small
+            >One point shifts everything. Two or more correct drift between points. Outside the pins
+            the nearest shift stays constant.</small
+          >
+        </aside>
+        <section class="stack">
+          <div id="videoPanel" class="stack panel" hidden>
+            <video id="video" controls playsinline preload="metadata"></video>
+            <div id="subtitle" aria-live="off"></div>
+            <div class="bar">
+              <span id="playhead" class="mono"></span><button id="clearVideo">Close video</button>
+            </div>
+            <small
+              >Pause at the first sound of a line, then pin the matching row below. Click the
+              corrected time to seek.</small
+            >
+          </div>
+          <div class="panel stack" id="drop">
+            <div class="bar">
+              <div>
+                <h2 id="name"></h2>
+                <small id="stats"></small>
+              </div>
+              <button class="primary" id="export">Save subtitles</button>
+            </div>
+            <div class="bar">
+              <input
+                id="search"
+                type="search"
+                aria-label="Find dialogue"
+                placeholder="Find dialogue…"
+              /><label><input type="checkbox" id="shifted" /> Changed only</label>
+            </div>
+            <div class="scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Dialogue</th>
+                    <th>Was</th>
+                    <th>Now</th>
+                    <th>Shift</th>
+                    <th>Pin</th>
+                  </tr>
+                </thead>
+                <tbody id="cues"></tbody>
+              </table>
+            </div>
+            <button id="more">Show more</button>
+          </div>
+          <details class="panel">
+            <summary>Before exporting</summary>
+            <p>
+              Check the shift near the start and end. Negative times clip to zero and collapsed cues
+              become 1 ms long. Overlap counts include source overlaps or out-of-order cues. Verify
+              against the video after retiming. Local files stay in this tab.
+            </p>
+          </details>
+        </section>
+      </div>
+    </main>
+    <footer>
+      <span>Subpin · MIT · No telemetry</span>
+      <div class="row">
+        <a href="https://github.com/anlan666/subpin#readme" target="_blank" rel="noopener"
+          >Documentation</a
+        ><a href="https://github.com/anlan666/subpin/issues" target="_blank" rel="noopener"
+          >Report an issue</a
+        >
+      </div>
+    </footer>
+    <script src="core.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
