@@ -32,3 +32,9 @@ node --test
 node scripts/standalone.js > subpin.html
 node --test
 ```
+
+<!-- related -->
+
+## 相关工具
+
+[用 Caption Fold 检查中文字幕断行和语速](https://github.com/anlan666/caption-fold) · [浏览全部十款工具](https://anlan666.github.io/anlan3422/?lang=zh)

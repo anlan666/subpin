@@ -53,3 +53,9 @@ node --test
 ```
 
 Open `subpin.html` in a modern desktop browser. Each script, the stylesheet, the icon and the MIT license are included. The builder reads the checked-in files only. It has no access to a browser session. Documentation links still need a network connection.
+
+<!-- related -->
+
+## Related tools
+
+Use [Caption Fold](https://github.com/anlan666/caption-fold) to check line breaks and reading speed in CJK subtitles. [Browse all ten demos](https://anlan666.github.io/anlan3422/).
